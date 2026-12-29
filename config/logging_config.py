@@ -57,11 +57,14 @@ def setup_logging(level: str = "INFO", log_file: Optional[Path] = None) -> loggi
     logger.addHandler(stream_handler)
 
     if log_file is not None:
-        log_file.parent.mkdir(parents=True, exist_ok=True)
-        file_handler = logging.FileHandler(log_file, encoding="utf-8")
-        file_handler.setFormatter(formatter)
-        file_handler.addFilter(SecretRedactionFilter())
-        logger.addHandler(file_handler)
+        try:
+            log_file.parent.mkdir(parents=True, exist_ok=True)
+            file_handler = logging.FileHandler(log_file, encoding="utf-8")
+            file_handler.setFormatter(formatter)
+            file_handler.addFilter(SecretRedactionFilter())
+            logger.addHandler(file_handler)
+        except OSError:
+            pass
 
     logger.propagate = False
     return logger

@@ -548,7 +548,7 @@ export default function DashboardPage() {
               {[
                 {
                   name: "Python FastAPI Backend",
-                  detail: data ? "Connected (port 8000)" : "Checking...",
+                  detail: data ? "Connected" : "Checking...",
                   ok: Boolean(data),
                   color: data ? "bg-emerald-400" : "bg-red-400",
                 },

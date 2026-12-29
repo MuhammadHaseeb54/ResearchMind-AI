@@ -14,7 +14,9 @@ import type {
   StructuredSummary,
 } from "./types";
 
-export const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const _envApiBase = (process.env.NEXT_PUBLIC_API_URL || "").trim().replace(/\/$/, "");
+export const API_BASE =
+  _envApiBase || (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : "");
 
 export class ApiError extends Error {
   status: number;
@@ -37,8 +39,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       cache: "no-store",
     });
   } catch {
+    const target = API_BASE || "same-origin /api";
     throw new ApiError(
-      `Cannot reach ResearchMind Python API at ${API_BASE}. Start it with: uvicorn api.server:app --reload --port 8000`,
+      `Cannot reach ResearchMind Python API at ${target}. Ensure the backend service is running and reachable.`,
       0
     );
   }

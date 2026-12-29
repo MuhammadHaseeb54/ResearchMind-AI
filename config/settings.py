@@ -180,8 +180,27 @@ def _env_float(name: str, default: float) -> float:
 @lru_cache(maxsize=1)
 def get_settings() -> AppSettings:
     """Return cached application settings populated from environment."""
-    default_db_path = (BASE_DIR / "data" / "researchmind.db").as_posix()
+    is_vercel = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+    custom_data_dir = os.getenv("DATA_DIR", "").strip()
+    if custom_data_dir:
+        resolved_data_dir = Path(custom_data_dir)
+    elif is_vercel:
+        resolved_data_dir = Path("/tmp/researchmind_data")
+    else:
+        resolved_data_dir = BASE_DIR / "data"
+
+    if is_vercel:
+        hf_cache = str(resolved_data_dir / "hf_cache")
+        os.environ.setdefault("HF_HOME", hf_cache)
+        os.environ.setdefault("HUGGINGFACE_HUB_CACHE", hf_cache)
+
+    default_db_path = (resolved_data_dir / "researchmind.db").as_posix()
     settings = AppSettings(
+        data_dir=resolved_data_dir,
+        uploads_dir=resolved_data_dir / "uploads",
+        processed_dir=resolved_data_dir / "processed",
+        vector_db_dir=resolved_data_dir / "vector_db",
+        exports_dir=resolved_data_dir / "exports",
         huggingface_api_token=os.getenv("HUGGINGFACEHUB_API_TOKEN", "").strip(),
         default_llm_model=os.getenv("DEFAULT_LLM_MODEL", "Zephyr-7B").strip(),
         llm_temperature=_env_float("LLM_TEMPERATURE", 0.3),

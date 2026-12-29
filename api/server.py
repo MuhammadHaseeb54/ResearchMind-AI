@@ -95,6 +95,10 @@ app = FastAPI(
     description="REST API for ResearchMind AI — PDF extraction, OCR, FAISS RAG, summarization, comparison, gap analysis, and exports.",
 )
 
+_extra_origins = [
+    o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -102,7 +106,9 @@ app.add_middleware(
         "http://127.0.0.1:3000",
         "http://localhost:3001",
         "http://127.0.0.1:3001",
+        *_extra_origins,
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -235,6 +241,15 @@ class UpdateSettingsRequest(BaseModel):
 # ---------------------------------------------------------------------------
 # Health & Dashboard
 # ---------------------------------------------------------------------------
+@app.get("/")
+def root() -> Dict[str, Any]:
+    return {
+        "status": "ok",
+        "app": settings.app_name,
+        "health": "/api/health",
+    }
+
+
 @app.get("/api/health")
 def health() -> Dict[str, Any]:
     return {
