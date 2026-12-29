@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, .violet, .violet *, .ocean, .ocean *));
+
+/* ============================================================================
+   ResearchMind AI — 4-Mode Vibrant Aurora Design System
+   1. light  — Crisp Daylight (soft lavender-white canvas, vibrant violet/cyan)
+   2. dark   — Midnight Aurora (obsidian navy, glowing cyan/violet accents)
+   3. violet — Cosmic Violet (deep velvet purple-indigo glassmorphic theme)
+   4. ocean  — Oceanic Teal (deep marine slate-teal with glowing aqua/indigo)
+   ============================================================================ */
+
+:root,
+.light {
+  --background: #f5f7ff;
+  --foreground: #0f172a;
+  --card: rgba(255, 255, 255, 0.92);
+  --card-solid: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2ff;
+  --secondary-foreground: #1e293b;
+  --accent-cyan: #0891b2;
+  --muted: #eef2ff;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #7c3aed;
+  --sidebar: rgba(255, 255, 255, 0.94);
+  --sidebar-border: #e2e8f0;
+  --aurora-1: rgba(124, 58, 237, 0.14);
+  --aurora-2: rgba(6, 182, 212, 0.12);
+  --aurora-3: rgba(236, 72, 153, 0.08);
+  --hero-gradient: linear-gradient(135deg, rgba(124, 58, 237, 0.12) 0%, rgba(14, 165, 233, 0.10) 55%, rgba(236, 72, 153, 0.08) 100%);
+  --cta-gradient: linear-gradient(135deg, #06b6d4 0%, #6366f1 50%, #9333ea 100%);
+}
+
+/* Mode 2: Midnight Aurora (Inspired by UniFlow AI dark obsidian + neon cyan/purple) */
+.dark {
+  --background: #060914;
+  --foreground: #f1f5f9;
+  --card: rgba(14, 21, 40, 0.88);
+  --card-solid: #0e1528;
+  --card-foreground: #f1f5f9;
+  --popover: #0e1528;
+  --popover-foreground: #f1f5f9;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #16203a;
+  --secondary-foreground: #e2e8f0;
+  --accent-cyan: #06b6d4;
+  --muted: #111930;
+  --muted-foreground: #94a3b8;
+  --border: rgba(148, 163, 184, 0.16);
+  --input: #334155;
+  --ring: #06b6d4;
+  --sidebar: rgba(8, 12, 26, 0.96);
+  --sidebar-border: rgba(148, 163, 184, 0.14);
+  --aurora-1: rgba(139, 92, 246, 0.22);
+  --aurora-2: rgba(6, 182, 212, 0.18);
+  --aurora-3: rgba(59, 130, 246, 0.12);
+  --hero-gradient: linear-gradient(135deg, rgba(6, 182, 212, 0.16) 0%, rgba(99, 102, 241, 0.16) 52%, rgba(168, 85, 247, 0.16) 100%);
+  --cta-gradient: linear-gradient(135deg, #06b6d4 0%, #6366f1 52%, #a855f7 100%);
+}
+
+/* Mode 3: Cosmic Violet (Inspired by ResearchHub velvet purple + vibrant color tiles) */
+.violet {
+  --background: #170d33;
+  --foreground: #f8f7ff;
+  --card: rgba(45, 26, 88, 0.68);
+  --card-solid: #281752;
+  --card-foreground: #f8f7ff;
+  --popover: #24144b;
+  --popover-foreground: #f8f7ff;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(124, 58, 237, 0.22);
+  --secondary-foreground: #ede9fe;
+  --accent-cyan: #38bdf8;
+  --muted: rgba(88, 28, 135, 0.3);
+  --muted-foreground: #c4b5fd;
+  --border: rgba(196, 181, 253, 0.18);
+  --input: rgba(196, 181, 253, 0.28);
+  --ring: #a78bfa;
+  --sidebar: rgba(28, 15, 62, 0.92);
+  --sidebar-border: rgba(196, 181, 253, 0.16);
+  --aurora-1: rgba(168, 85, 247, 0.34);
+  --aurora-2: rgba(56, 189, 248, 0.20);
+  --aurora-3: rgba(236, 72, 153, 0.22);
+  --hero-gradient: linear-gradient(135deg, rgba(124, 58, 237, 0.38) 0%, rgba(168, 85, 247, 0.24) 50%, rgba(56, 189, 248, 0.20) 100%);
+  --cta-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 52%, #ec4899 100%);
+}
+
+/* Mode 4: Oceanic Teal (Deep marine emerald-cyan-indigo glass) */
+.ocean {
+  --background: #04141d;
+  --foreground: #ecfeff;
+  --card: rgba(10, 34, 48, 0.80);
+  --card-solid: #0a2230;
+  --card-foreground: #ecfeff;
+  --popover: #091e2b;
+  --popover-foreground: #ecfeff;
+  --primary: #06b6d4;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(6, 182, 212, 0.16);
+  --secondary-foreground: #cffafe;
+  --accent-cyan: #10b981;
+  --muted: rgba(14, 116, 144, 0.2);
+  --muted-foreground: #94c5d4;
+  --border: rgba(103, 232, 249, 0.18);
+  --input: rgba(103, 232, 249, 0.28);
+  --ring: #22d3ee;
+  --sidebar: rgba(5, 22, 33, 0.94);
+  --sidebar-border: rgba(103, 232, 249, 0.15);
+  --aurora-1: rgba(6, 182, 212, 0.26);
+  --aurora-2: rgba(16, 185, 129, 0.20);
+  --aurora-3: rgba(99, 102, 241, 0.18);
+  --hero-gradient: linear-gradient(135deg, rgba(6, 182, 212, 0.25) 0%, rgba(16, 185, 129, 0.18) 55%, rgba(99, 102, 241, 0.20) 100%);
+  --cta-gradient: linear-gradient(135deg, #10b981 0%, #06b6d4 52%, #6366f1 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-cyan-accent: var(--accent-cyan);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-sidebar: var(--sidebar);
+  --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+/* Rich multi-layered aurora backdrop matching active theme mode */
+.aurora-canvas {
+  background-image:
+    radial-gradient(760px circle at 10% -5%, var(--aurora-1), transparent 58%),
+    radial-gradient(680px circle at 92% 0%, var(--aurora-2), transparent 55%),
+    radial-gradient(620px circle at 50% 105%, var(--aurora-3), transparent 58%);
+  background-attachment: fixed;
+}
+
+.cta-gradient {
+  background-image: var(--cta-gradient);
+}
+
+.hero-glass {
+  background-image: var(--hero-gradient);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted-foreground) 32%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
+}

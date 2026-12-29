@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments & Secrets
+.env
+.env.local
+.env.*.local
+.venv/
+venv/
+ENV/
+.streamlit/secrets.toml
+
+# Local Runtime Data & Databases
+data/uploads/*
+!data/uploads/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/vector_db/*
+!data/vector_db/.gitkeep
+data/exports/*
+!data/exports/.gitkeep
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Next.js Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+
